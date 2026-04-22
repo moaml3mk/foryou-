@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مفاجأة خاصة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* إلغاء لون التحديد عند اللمس في الجوال */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden; /* لمنع التمرير في الجوال */
+        }
+
+        /* خلفية ضوئية متحركة خلف الكارت */
+        .bg-glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: #ff4d6d;
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 350px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #f0f0f0;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column; /* ترتيب الأزرار تحت بعض لسهولة الاستخدام بالجوال */
+            gap: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s active;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff4d6d, #ff758c);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:active {
+            transform: scale(0.95); /* تأثير الضغط بالإصبع */
+        }
+
+        /* حاوية القلب */
+        #heart-screen {
+            display: none;
+        }
+
+        .heart-svg {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+
+        .path {
+            stroke: #ff4d6d;
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+        }
+
+        /* أنميشن تكوين القلب للجوال */
+        .animate-heart .path {
+            animation: draw 2.5s ease-in-out forwards, fillIn 1s ease-in-out 2s forwards;
+        }
+
+        .animate-heart .heart-svg {
+            animation: pulse 1s infinite 3s;
+        }
+
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        @keyframes fillIn { to { fill: #ff4d6d; stroke: none; } }
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 5px #ff4d6d); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 20px #ff4d6d); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 5px #ff4d6d); }
+        }
+
+        .signature {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ff4d6d;
+            margin-top: 15px;
+            opacity: 0;
+        }
+
+        .show-sig { animation: fadeIn 1s forwards 2.5s; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .rights {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #444;
+            letter-spacing: 1px;
+        }
+
+        #no-screen { display: none; font-size: 1.5rem; color: #888; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <div id="ask-screen">
+            <h1>هل أنت عبد الرزاق؟</h1>
+            <div class="btn-group">
+                <button class="btn btn-yes" onclick="showHeart()">نعم، أنا هو</button>
+                <button class="btn btn-no" onclick="showNo()">لا، لست هو</button>
+            </div>
+        </div>
+
+        <div id="heart-screen">
+            <svg class="heart-svg" viewBox="0 0 24 24">
+                <path class="path" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <div id="sig" class="signature">هذه الهدية من مؤمل</div>
+        </div>
+
+        <div id="no-screen">
+            لعد شعندك هنا؟ 🧐
+        </div>
+    </div>
+
+    <div class="rights">DESIGNED BY MOAMMAL &copy; 2026</div>
+
+    <script>
+        function showHeart() {
+            document.getElementById('ask-screen').style.display = 'none';
+            const heartScreen = document.getElementById('heart-screen');
+            heartScreen.style.display = 'block';
+            heartScreen.classList.add('animate-heart');
+            document.getElementById('sig').classList.add('show-sig');
+            
+            // اهتزاز الموبايل عند الضغط
+            if (navigator.vibrate) {
+                navigator.vibrate([50, 30, 50]);
+            }
+        }
+
+        function showNo() {
+            document.getElementById('ask-screen').style.display = 'none';
+            document.getElementById('no-screen').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
